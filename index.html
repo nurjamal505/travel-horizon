@@ -403,12 +403,12 @@ if(F.so=='p')l.sort((a,b)=>a.p-b.p);if(F.so=='d')l.sort((a,b)=>a.d-b.d);
 $('#cnt').textContent=`${l.length} ${t('cnt')}`;
 $('#tg').innerHTML=l.length?l.map(tcard).join(''):`<div class="empty"><p>${t('empty')}</p><button class="b" id="clr2">${t('clr')}</button></div>`}
 const EXPERIENCE_MEDIA={
- trek:{file:'Ala_Archa_trek_01.jpg',credit:'Wikimedia Commons · Ala Archa trek'},
- horse:{file:'Horses_alpine_meadow_Kyrgyzstan.jpg',credit:'Wikimedia Commons · Horses alpine meadow'},
- yurt:{file:'Traditional_Kyrgyz_nomadic_Yurt.jpg',credit:'Nichelle Anderson · Public domain'},
- photo:{file:'Kyrgyzstan_landscape_IGP3289.jpg',credit:'Wikimedia Commons · Kyrgyzstan landscape'},
- cult:{file:'Kyrgyz_woman_weaving.jpg',credit:'Wikimedia Commons · Kyrgyz woman weaving'},
- ski:{file:'Kyrgyzstan_Alpinism_and_Downhill_Skiing_(7208569238).jpg',credit:'Wikimedia Commons · Kyrgyzstan skiing'}
+ trek:{file:'Ala Archa trek 01.jpg',credit:'Ala Archa trek 01 · Wikimedia Commons'},
+ horse:{file:'Alay District horses Kyrgyzstan.jpg',credit:'Alay District horses · Wikimedia Commons'},
+ yurt:{file:'Traditional Kyrgyz nomadic Yurt.jpg',credit:'Traditional Kyrgyz nomadic Yurt · Wikimedia Commons'},
+ photo:{file:'Kyrgyzstan landscape and everyday life IGP3396.jpg',credit:'Kyrgyzstan landscape and everyday life · Wikimedia Commons'},
+ cult:{file:'Kyrgyz woman weaving.jpg',credit:'Disicaray · CC BY-SA 4.0'},
+ ski:{file:'Kyrgyzstan Alpinism and Downhill Skiing (7208569238).jpg',credit:'Kyrgyzstan Alpinism and Downhill Skiing · Wikimedia Commons'}
 };
 function exps(){
  $('#ex').innerHTML=EX.map((e,i)=>{
