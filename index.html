@@ -329,7 +329,7 @@ async function hydrateExperiencePhotos(){
     const url='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=30&gsrsearch='+q+'&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=1100';
     const r=await fetch(url);if(!r.ok)continue;const j=await r.json();
     const pages=Object.values(j.query?.pages||{});
-    const allowed=/^(CC0|CC BY(?:-SA)?(?:\\s|$)|Public domain)/i;
+    const allowed=/^(CC0|CC BY(?:-SA)?(?:\s|$)|Public domain)/i;
     const best=pages.find(p=>{
      const info=p.imageinfo?.[0],m=info?.extmetadata||{};
      return info?.thumburl&&allowed.test(String(m.LicenseShortName?.value||m.UsageTerms?.value||''));
