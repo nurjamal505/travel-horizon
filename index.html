@@ -119,6 +119,46 @@ em{color:#b3361b;font-style:normal;font-size:.78rem;min-height:1em}
 #bf button{justify-self:start}
 #res{font-weight:650;color:#245d49}
 @media(max-width:640px){.hero{min-height:780px}.hero .in{padding-top:110px}.ex button{min-height:190px}#dlg{padding:18px}#bf .fg{grid-template-columns:1fr}}
+
+/* Travel Horizon editorial redesign */
+:root{scroll-behavior:smooth}
+body{background:#fbfaf6}
+header{background:rgba(250,249,245,.91);backdrop-filter:blur(18px);box-shadow:0 8px 32px rgba(22,45,36,.055)}
+.hero{min-height:min(900px,94svh);background:#153a32}
+.hero .bgi img{object-position:center 52%;filter:saturate(1.08) contrast(1.04)}
+.hero::after{background:linear-gradient(90deg,rgba(8,27,22,.76),rgba(8,27,22,.12) 78%),linear-gradient(0deg,rgba(8,27,22,.72),transparent 66%)}
+.hero h1{font-size:clamp(3rem,7vw,6.3rem);letter-spacing:-.055em;line-height:.98;max-width:900px;text-wrap:balance}
+.hero .sb{max-width:600px;font-size:clamp(1.05rem,1.8vw,1.28rem);line-height:1.7}
+.hero .row .b{border-radius:999px;padding:13px 22px}
+.w{max-width:1280px}
+section.w{padding-top:clamp(42px,6vw,82px);padding-bottom:clamp(42px,6vw,82px)}
+section.w h2{font-size:clamp(2rem,4vw,3.25rem);letter-spacing:-.045em;line-height:1.05;margin-bottom:24px}
+.intro{max-width:850px;font-size:clamp(1.1rem,2vw,1.45rem);line-height:1.7;color:var(--mut)}
+.dg,.tgd{gap:20px}
+.dg>*,.tgd>*{border-radius:22px;overflow:hidden;box-shadow:0 12px 38px rgba(25,48,39,.075);transition:transform .25s,box-shadow .25s}
+.dg>*:hover,.tgd>*:hover{transform:translateY(-5px);box-shadow:0 20px 46px rgba(25,48,39,.13)}
+.ex{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ex button{height:clamp(220px,25vw,310px);border-radius:22px;box-shadow:0 14px 36px rgba(20,43,34,.12);background:linear-gradient(135deg,#496d5c,#b8a27b)}
+.ex button>svg{opacity:.15}
+.ex button .experience-photo{z-index:0}
+.ex button>span{font-size:clamp(1rem,1.4vw,1.22rem);padding:70px 18px 18px;background:linear-gradient(0deg,rgba(5,22,17,.88),rgba(5,22,17,.03))}
+.ex .experience-credit{font-size:9px;opacity:.78}
+.ex button:hover{transform:translateY(-5px);box-shadow:0 22px 46px rgba(20,43,34,.2)}
+.mapw{gap:18px}
+#mapc,.mc{border:1px solid rgba(31,66,51,.1);box-shadow:0 14px 40px rgba(20,43,34,.07);border-radius:22px;overflow:hidden}
+.kg-map{min-height:350px}
+.mc{background:#fff}
+.band{background:linear-gradient(125deg,#183e32,#315e49 58%,#b18a58);position:relative;overflow:hidden}
+.band h2{font-size:clamp(2rem,4vw,3rem)}
+.pf{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:22px;backdrop-filter:blur(12px)}
+.pr3>div{border:1px solid rgba(34,68,52,.09);box-shadow:0 10px 30px rgba(20,43,34,.05);border-radius:20px}
+details{border:1px solid rgba(34,68,52,.1);border-radius:15px;padding:17px 20px;margin:10px 0;background:#fff}
+footer{background:#102d25;padding:52px 0}
+.b{transition:transform .18s,box-shadow .18s,background .18s}
+.b:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(20,43,34,.13)}
+.experience-photo{object-position:center}
+@media(max-width:760px){.ex{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ex button{height:220px}.hero h1{font-size:clamp(2.7rem,12vw,4.2rem)}section.w{padding-top:42px;padding-bottom:42px}}
+@media(max-width:430px){.ex{grid-template-columns:1fr}.ex button{height:235px}}
 </style>
 </head>
 <body>
@@ -342,7 +382,7 @@ async function svgMap(){
  const root=$('#mapc'),version=++kgMapVersion;chips();
  root.innerHTML='<div class="cb">'+(L==='ru'?'Загружаем карту…':L==='ky'?'Карта жүктөлүүдө…':L==='es'?'Cargando mapa…':'Loading map…')+'</div>';
  try{
-  kgGeoPromise??=fetch('/data/kyrgyzstan-regions.geojson',{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('GeoJSON '+r.status);return r.json()});
+  kgGeoPromise??=fetch(new URL('data/kyrgyzstan-regions.geojson',document.baseURI).href,{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('GeoJSON '+r.status);return r.json()});
   const geo=await kgGeoPromise;if(version!==kgMapVersion||!root.isConnected)return;
   if(!Array.isArray(geo.features)||geo.features.length<8)throw new Error('Incomplete oblast data');
   const W=900,H=500,pad=28,minLon=69.2,maxLon=80.4,minLat=39.1,maxLat=43.3;
