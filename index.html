@@ -159,11 +159,46 @@ footer{background:#102d25;padding:52px 0}
 .experience-photo{object-position:center}
 @media(max-width:760px){.ex{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ex button{height:220px}.hero h1{font-size:clamp(2.7rem,12vw,4.2rem)}section.w{padding-top:42px;padding-bottom:42px}}
 @media(max-width:430px){.ex{grid-template-columns:1fr}.ex button{height:235px}}
+
+/* Brand identity, cinematic motion and reliable photo-led Experiences */
+.logo{gap:11px}
+.brand-mark{flex:0 0 auto;filter:drop-shadow(0 4px 9px rgba(20,48,36,.2));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.logo:hover .brand-mark{transform:rotate(-7deg) scale(1.06)}
+.logo-type{display:flex;flex-direction:column;gap:0;line-height:1}
+.logo-type i{font-style:normal;color:#a87943}
+.logo-type small{font-size:8px;letter-spacing:.19em;font-weight:750;color:var(--mut);margin-top:5px}
+.ex{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ex button{position:relative;isolation:isolate;display:block;width:100%;height:clamp(245px,27vw,350px);padding:0;overflow:hidden;border:0;border-radius:24px;background:#24483b;box-shadow:0 14px 34px rgba(20,43,34,.12);text-align:left;cursor:pointer;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.ex button::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(5,22,17,.86),rgba(5,22,17,.06) 66%),linear-gradient(135deg,rgba(15,39,30,.16),transparent 55%);pointer-events:none}
+.ex button .experience-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .6s}
+.ex button:hover{transform:translateY(-8px);box-shadow:0 25px 54px rgba(20,43,34,.22)}
+.ex button:hover .experience-photo{transform:scale(1.09);filter:saturate(1.12)}
+.ex button>svg{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.08}
+.ex .experience-title{position:absolute;z-index:2;left:22px;right:18px;bottom:24px;color:#fff;font-size:clamp(1.1rem,1.7vw,1.45rem);font-weight:750;line-height:1.15;letter-spacing:-.025em;text-shadow:0 2px 14px #07181266}
+.ex .experience-title small{display:block;margin-top:9px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;color:#e7d8b7}
+.ex .experience-credit{position:absolute;z-index:3;top:12px;left:12px;max-width:calc(100% - 24px);padding:5px 8px;border-radius:8px;background:rgba(8,25,19,.66);color:#fff;font-size:9px;line-height:1.25;text-decoration:none;backdrop-filter:blur(8px)}
+.ex button.photo-fallback{background:linear-gradient(135deg,#183d32,#b38b59)}
+.ex button.photo-fallback::before{content:"Kyrgyzstan";position:absolute;top:35%;left:10%;font-family:Georgia,serif;font-size:clamp(2rem,5vw,4rem);color:#ffffff38}
+.hero .bgi img{animation:cinematicHero 16s ease-in-out infinite alternate}
+@keyframes cinematicHero{from{transform:scale(1.015) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1.2%,.6%,0)}}
+.hero .in{animation:heroTextIn 1s .12s both}
+@keyframes heroTextIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+section.w h2{position:relative}
+section.w h2::after{content:"";display:block;width:58px;height:3px;margin-top:14px;border-radius:4px;background:linear-gradient(90deg,#b88b53,#d8c49b)}
+.reveal-ready .reveal{opacity:0;transform:translateY(26px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1)}
+.reveal-ready .reveal.in-view{opacity:1;transform:translateY(0)}
+.band{background-image:radial-gradient(circle at 82% 15%,rgba(225,193,133,.23),transparent 28%),linear-gradient(125deg,#14372e,#315e49 60%,#9b784e)}
+.band::before{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff22;border-radius:50%;right:-110px;top:-150px;box-shadow:0 0 0 28px #ffffff09,0 0 0 58px #ffffff06;pointer-events:none}
+.pr3>div{transition:transform .35s,box-shadow .35s}
+.pr3>div:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(20,43,34,.13)}
+@media(max-width:760px){.ex{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ex button{height:235px}.logo-type small{font-size:7px}}
+@media(max-width:480px){.ex{grid-template-columns:1fr}.ex button{height:250px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <header><div class="hd">
-<a class="logo" href="#top"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M0 20 9 4l5 8 3-4 9 12z" fill="currentColor"/></svg>Travel Horizon</a>
+<a class="logo" href="#top" aria-label="Travel Horizon home"><svg class="brand-mark" width="42" height="42" viewBox="0 0 48 48" role="img" aria-label="Tunduk and mountains"><defs><linearGradient id="brandGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9b77b"/><stop offset="1" stop-color="#a87943"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="#173e32"/><circle cx="24" cy="24" r="15.5" fill="none" stroke="url(#brandGold)" stroke-width="1.5"/><path d="M9 30 19 17l5 7 4-5 11 11" fill="none" stroke="#f7f0dc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 30h14M24 10v7M13 15l4 4m18-4-4 4M11 24h5m16 0h5" fill="none" stroke="#d9b77b" stroke-width="1.5" stroke-linecap="round"/></svg><span class="logo-type">Travel <i>Horizon</i><small>DISCOVER KYRGYZSTAN</small></span></a>
 <button id="bg" aria-expanded="false" aria-controls="nv" aria-label="Menu">☰</button>
 <nav id="nv"><a href="#destinations" data-i="n1"></a><a href="#tours" data-i="n2"></a><a href="#experiences" data-i="n3"></a><a href="#about" data-i="n4"></a><a href="#footer" data-i="n5"></a>
 <select class="lang" aria-label="Language"><option value="en">EN</option><option value="ru">RU</option><option value="ky">KY</option><option value="es">ES</option></select></nav>
@@ -367,7 +402,24 @@ function grid(){let l=TR.filter(x=>x.p<=F.bud&&x.d<=F.dur&&(!F.df||x.df==F.df)&&
 if(F.so=='p')l.sort((a,b)=>a.p-b.p);if(F.so=='d')l.sort((a,b)=>a.d-b.d);
 $('#cnt').textContent=`${l.length} ${t('cnt')}`;
 $('#tg').innerHTML=l.length?l.map(tcard).join(''):`<div class="empty"><p>${t('empty')}</p><button class="b" id="clr2">${t('clr')}</button></div>`}
-function exps(){$('#ex').innerHTML=EX.map((e,i)=>`<button data-x="${e[3]}" data-k="${e[0]}" data-exp-photo="${e[0]}" aria-label="${pk(e[1])}">${sc(e[2],i+40,pk(e[1]),e[0]=='yurt')}<span>${pk(e[1])}${e[3]?'':` · ${t('req')}`}</span></button>`).join('');hydrateExperiencePhotos()}
+const EXPERIENCE_MEDIA={
+ trek:{file:'Ala_Archa_trek_01.jpg',credit:'Wikimedia Commons · Ala Archa trek'},
+ horse:{file:'Horses_alpine_meadow_Kyrgyzstan.jpg',credit:'Wikimedia Commons · Horses alpine meadow'},
+ yurt:{file:'Traditional_Kyrgyz_nomadic_Yurt.jpg',credit:'Nichelle Anderson · Public domain'},
+ photo:{file:'Kyrgyzstan_landscape_IGP3289.jpg',credit:'Wikimedia Commons · Kyrgyzstan landscape'},
+ cult:{file:'Kyrgyz_woman_weaving.jpg',credit:'Wikimedia Commons · Kyrgyz woman weaving'},
+ ski:{file:'Kyrgyzstan_Alpinism_and_Downhill_Skiing_(7208569238).jpg',credit:'Wikimedia Commons · Kyrgyzstan skiing'}
+};
+function exps(){
+ $('#ex').innerHTML=EX.map((e,i)=>{
+  const m=EXPERIENCE_MEDIA[e[0]],src='https://commons.wikimedia.org/wiki/Special:FilePath/'+m.file.replace(/ /g,'_')+'?width=1100';
+  return `<button data-x="${e[3]}" data-k="${e[0]}" aria-label="${pk(e[1])}">
+   <img class="experience-photo" src="${src}" alt="${pk(e[1])} in Kyrgyzstan" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentElement.classList.add('photo-fallback')">
+   <span class="experience-title">${pk(e[1])}<small>${e[3]?'Explore experience':'On request'}</small></span>
+   <a class="experience-credit" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(m.file).replace(/%20/g,'_')}" target="_blank" rel="noopener noreferrer">${m.credit}</a>
+  </button>`
+ }).join('');
+}
 
 const REGION_FEATURE_KEYS={'Ysyk-Köl':'ik','Naryn':'na','Osh':'os','Chuy':'ch','Talas':'ta','Jalal-Abad':'ja','Batken':'ba','Bishkek':'bi'};
 const REGION_ANCHORS={'ik':[42.0,78.0],'na':[41.6,75.0],'os':[40.4,73.2],'ch':[42.8,74.5],'ta':[42.3,72.0],'ja':[41.1,72.7],'ba':[40.1,70.5],'bi':[42.87,74.57]};
@@ -560,6 +612,16 @@ async function loadKyrgyzstanBoundaries(){
 }
 
 setTimeout(loadKyrgyzstanBoundaries,1200);
+
+// Scroll reveal: keep content visible when motion is reduced or unsupported.
+(function(){
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver'in window))return;
+ const nodes=[...document.querySelectorAll('section.w h2,section.w .intro,.dg,.tgd,.ex,.mapw,.pr3,.band .pf,footer .w')];
+ nodes.forEach((n,i)=>{n.classList.add('reveal');n.style.transitionDelay=(i%4)*75+'ms'});
+ document.documentElement.classList.add('reveal-ready');
+ const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+ nodes.forEach(n=>io.observe(n));
+})();
 </script>
 </body>
 </html>
