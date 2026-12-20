@@ -196,6 +196,28 @@ section.w h2::after{content:"";display:block;width:58px;height:3px;margin-top:14
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 :root{--serif:"Cormorant Garamond",Georgia,serif}h1,h2,h3,.logo{font-family:var(--serif);font-weight:700;letter-spacing:-.025em}h1{font-size:clamp(3rem,7vw,6.1rem);line-height:.98}h2{font-size:clamp(2.25rem,4.4vw,3.5rem)}h3{font-size:1.45rem}section.w>h2::after{content:" ✧";color:#b58a52;font-size:.68em;font-family:Georgia,serif}.logo{font-size:1.35rem}.heritage{position:relative;overflow:hidden}.heritage::before{content:"";display:block;height:8px;margin:0 0 30px;border-radius:99px;background:repeating-linear-gradient(135deg,#b58a52 0 3px,transparent 3px 10px,#173d32 10px 12px,transparent 12px 20px);opacity:.55}.heritage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}.heritage-card{background:var(--cd);border:1px solid var(--ln);border-radius:20px;padding:24px;box-shadow:0 8px 28px rgba(20,45,34,.06);transition:transform .3s,box-shadow .3s}.heritage-card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(20,45,34,.12)}.heritage-symbol{font-size:1.8rem;color:#b58a52;margin-bottom:10px}@media(max-width:720px){.heritage-grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:no-preference){.hero .in{animation:thRise .85s .1s both}@keyframes thRise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}.c{transition:transform .32s,box-shadow .32s}.c:hover{box-shadow:0 16px 38px rgba(20,45,34,.13)}.b{transition:transform .2s,box-shadow .2s}.b:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(20,45,34,.13)}}
+
+/* Account authentication */
+#authOpen{white-space:nowrap;padding:8px 14px;font-size:.86rem}
+#authDialog{width:min(480px,calc(100% - 24px));max-width:480px;border:0;border-radius:22px;padding:0;background:var(--cd);color:var(--fg);box-shadow:0 24px 80px #07181255}
+#authDialog::backdrop{background:#071812bb;backdrop-filter:blur(5px)}
+.auth-wrap{padding:26px}
+.auth-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.auth-tabs button,.auth-google,.auth-submit,.auth-logout{font:inherit;border-radius:11px;padding:11px 14px;cursor:pointer}
+.auth-tabs button{border:1px solid var(--ln);background:transparent;color:var(--fg)}
+.auth-tabs button.active,.auth-submit,.auth-logout{background:var(--g);border:1px solid var(--g);color:#fff}
+.auth-google{width:100%;border:1px solid var(--ln);background:var(--cd);color:var(--fg);display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700}
+.auth-form{display:grid;gap:12px}.auth-form label{display:grid;gap:5px}
+.auth-submit{width:100%;font-weight:700}.auth-google:disabled,.auth-submit:disabled{opacity:.55;cursor:wait}
+.auth-sep{display:flex;align-items:center;gap:12px;color:var(--mt);font-size:.8rem;margin:14px 0}.auth-sep:before,.auth-sep:after{content:"";height:1px;background:var(--ln);flex:1}
+#authMessage{min-height:24px;font-size:.88rem;color:var(--mt);margin:10px 0}
+#authMessage.error{color:#b3361b}#authMessage.success{color:#23734f}
+.auth-link{border:0;background:none;color:var(--g);text-decoration:underline;padding:4px;cursor:pointer;font:inherit}
+.auth-account{background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
+.auth-account strong{display:block}.auth-account small{color:var(--mt)}
+.auth-close{border:0;background:transparent;color:var(--fg);font-size:1.4rem;cursor:pointer}
+@media(max-width:960px){#authOpen{display:block!important}.hd #authOpen{margin:8px 0}}
 </style>
 </head>
 <body>
@@ -203,7 +225,7 @@ section.w h2::after{content:"";display:block;width:58px;height:3px;margin-top:14
 <a class="logo" href="#top" aria-label="Travel Horizon home"><svg class="brand-mark" width="42" height="42" viewBox="0 0 48 48" role="img" aria-label="Tunduk and mountains"><defs><linearGradient id="brandGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9b77b"/><stop offset="1" stop-color="#a87943"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="#173e32"/><circle cx="24" cy="24" r="15.5" fill="none" stroke="url(#brandGold)" stroke-width="1.5"/><path d="M9 30 19 17l5 7 4-5 11 11" fill="none" stroke="#f7f0dc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 30h14M24 10v7M13 15l4 4m18-4-4 4M11 24h5m16 0h5" fill="none" stroke="#d9b77b" stroke-width="1.5" stroke-linecap="round"/></svg><span class="logo-type">Travel <i>Horizon</i><small>DISCOVER KYRGYZSTAN</small></span></a>
 <button id="bg" aria-expanded="false" aria-controls="nv" aria-label="Menu">☰</button>
 <nav id="nv"><a href="#destinations" data-i="n1"></a><a href="#tours" data-i="n2"></a><a href="#experiences" data-i="n3"></a><a href="#about" data-i="n4"></a><a href="#footer" data-i="n5"></a>
-<select class="lang" aria-label="Language"><option value="en">EN</option><option value="ru">RU</option><option value="ky">KY</option><option value="es">ES</option><option value="de">DE</option></select></nav>
+<select class="lang" aria-label="Language"><option value="en">EN</option><option value="ru">RU</option><option value="ky">KY</option><option value="es">ES</option><option value="de">DE</option></select><button type="button" class="b o" id="authOpen">Войти / Регистрация</button></nav>
 <a class="b" href="#planner" data-i="plan"></a>
 </div></header>
 <main id="top">
@@ -253,6 +275,22 @@ section.w h2::after{content:"";display:block;width:58px;height:3px;margin-top:14
 <div><small data-i="fp"></small><br><small data-i="ft"></small><p><small data-i="fa"></small></p><small data-i="fr"></small></div>
 </div></footer>
 
+<dialog id="authDialog" aria-labelledby="authTitle"><div class="auth-wrap">
+<div class="auth-head"><div><h2 id="authTitle" style="margin:0">Аккаунт Travel Horizon</h2><small class="mt">Вход и регистрация путешественников</small></div><button type="button" class="auth-close" id="authClose" aria-label="Закрыть">×</button></div>
+<div id="authSignedOut">
+<div class="auth-tabs"><button type="button" id="authTabLogin" class="active">Войти</button><button type="button" id="authTabSignup">Создать аккаунт</button></div>
+<form id="authForm" class="auth-form">
+<label id="authNameWrap" hidden>Ваше имя<input name="name" autocomplete="name" maxlength="80" placeholder="Имя и фамилия"></label>
+<label>Email<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></label>
+<label>Пароль<input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="Не менее 8 символов"></label>
+<button class="auth-submit" id="authSubmit" type="submit">Войти</button>
+</form>
+<div class="auth-sep">или</div><button type="button" class="auth-google" id="authGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button>
+<div style="text-align:center;margin-top:10px"><button type="button" class="auth-link" id="authForgot">Забыли пароль?</button></div>
+</div>
+<div id="authSignedIn" hidden><div class="auth-account"><strong id="authUserName">Пользователь</strong><small id="authUserEmail"></small><p id="authVerified" class="mt" style="margin:8px 0 0"></p></div><button type="button" class="auth-submit" id="authLogout">Выйти из аккаунта</button></div>
+<p id="authMessage" role="status" aria-live="polite"></p>
+</div></dialog>
 <dialog id="dlg" aria-label="Details"><button class="x" id="dx" aria-label="Close">✕</button><div id="dc"></div></dialog>
 
 <script>
@@ -633,5 +671,8 @@ setTimeout(loadKyrgyzstanBoundaries,1200);
  nodes.forEach(n=>io.observe(n));
 })();
 </script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+<script src="/auth-config.js"></script><script src="/auth.js"></script>
 </body>
 </html>
