@@ -43,7 +43,11 @@
   "rewrites": [
     {
       "source": "/classmate-api/:path*",
-      "destination": "https://travel-horizon-eta.vercel.app/api/:path*"
+      "destination": "https://travel-horizon-f0vw.onrender.com/api/:path*"
+    },
+    {
+      "source": "/th-api/:path*",
+      "destination": "https://travel-horizon-f0vw.onrender.com/api/:path*"
     }
   ]
 }
