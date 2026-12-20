@@ -12,7 +12,7 @@ function friendly(e){const map={"auth/email-already-in-use":"Этот email уж
 function open(){if(!dialog.open)dialog.showModal();message("")}
 $("#authOpen").addEventListener("click",open);$("#authClose").addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
 $("#authTabLogin").addEventListener("click",()=>setMode("login"));$("#authTabSignup").addEventListener("click",()=>setMode("signup"));
-if(!configured()){message("Регистрация пока не подключена: владелец сайта должен добавить настройки Firebase и включить Email/Password и Google в Firebase Console.","error");$("#authSubmit").disabled=true;$("#authGoogle").disabled=true}
+if(!configured()){$("#authSubmit").disabled=true;$("#authGoogle").disabled=true;message("Регистрация пока не подключена: владелец сайта должен добавить настройки Firebase и включить Email/Password и Google в Firebase Console.","error")}
 else{
  try{if(!firebase.apps.length)firebase.initializeApp(window.TH_FIREBASE_CONFIG);auth=firebase.auth();auth.useDeviceLanguage();auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);auth.onAuthStateChanged(showUser)}
  catch(e){message("Ошибка инициализации авторизации: "+friendly(e),"error")}
@@ -21,7 +21,7 @@ form.addEventListener("submit",async e=>{e.preventDefault();if(!auth)return;cons
  const email=form.elements.email.value.trim(),password=form.elements.password.value;
  try{
   if(mode==="signup"){const name=form.elements.name.value.trim();if(name.length<2)throw new Error("Введите имя (не менее 2 символов).");const cred=await auth.createUserWithEmailAndPassword(email,password);await cred.user.updateProfile({displayName:name});await cred.user.sendEmailVerification();message("Аккаунт создан. Проверьте почту и подтвердите email.","success")}
-  else{await auth.signInWithEmailAndPassword(email,password);message("Вы вошли в аккаунт.","success")}
+  else{const cred=await auth.signInWithEmailAndPassword(email,password);if(!cred.user.emailVerified){await cred.user.sendEmailVerification();await auth.signOut();throw new Error("Подтвердите email по ссылке из письма. Мы отправили письмо повторно.")}message("Вы вошли в аккаунт.","success")}
  }catch(err){message(friendly(err),"error")}finally{b.disabled=false}
 });
 $("#authGoogle").addEventListener("click",async()=>{if(!auth)return;const b=$("#authGoogle");b.disabled=true;message("Открываю Google…");try{const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});await auth.signInWithPopup(provider);message("Вход через Google выполнен.","success")}catch(err){if(err.code==="auth/popup-blocked"){try{await auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider());return}catch(e){err=e}}message(friendly(err),"error")}finally{b.disabled=false}});
