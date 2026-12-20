@@ -31,3 +31,18 @@ Service role key хранить только в секретных переме�
 
 ## Локально
 `npm install`, затем `npm run dev` (нужен Vercel CLI). Для локальных секретов используйте .env.local, не коммитьте его.
+
+## Регистрация и вход пользователей
+
+На главной странице добавлен вход по email/паролю, создание аккаунта, подтверждение email, сброс пароля и вход через Google. Для включения авторизации нужен проект Firebase (бесплатного тарифа Spark достаточно для базовой Firebase Authentication).
+
+1. Создайте проект на https://console.firebase.google.com/ и добавьте Web App.
+2. В Authentication → Sign-in method включите **Email/Password** и **Google**.
+3. В Authentication → Settings → Authorized domains добавьте домен сайта: `travel-horizon-suzakoa.vercel.app`. Для локальной разработки добавьте `localhost`.
+4. Скопируйте web-конфигурацию Firebase из Project settings → General → Your apps.
+5. В файле `auth-config.js` замените значения `PASTE_...` на `apiKey`, `authDomain`, `projectId`, `appId` и `messagingSenderId` из конфигурации.
+6. Сохраните файл и отправьте изменения в GitHub. Vercel опубликует новую версию автоматически.
+
+Пользовательские аккаунты хранятся в Firebase Authentication, а не в браузере. Пароли сайт не получает и не хранит. Email/парольный вход требует подтверждения адреса. Google OAuth использует провайдера Firebase Authentication. Для включения Google проверьте настройки OAuth/consent screen в Firebase Console и домен авторизации.
+
+Важно: до добавления настоящей конфигурации Firebase форма входа намеренно остаётся выключенной. Не вставляйте сюда service-account JSON, приватные ключи или Firebase Admin credentials.
