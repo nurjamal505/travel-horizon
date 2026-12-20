@@ -39,5 +39,11 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/classmate-api/:path*",
+      "destination": "https://travel-horizon-eta.vercel.app/api/:path*"
+    }
   ]
 }
