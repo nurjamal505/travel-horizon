@@ -12,6 +12,7 @@ function friendly(e){const map={"auth/email-already-in-use":"Этот email уж
 function open(){if(!dialog.open)dialog.showModal();message("")}
 $("#authOpen").addEventListener("click",open);$("#authClose").addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
 $("#authTabLogin").addEventListener("click",()=>setMode("login"));$("#authTabSignup").addEventListener("click",()=>setMode("signup"));
+setMode("login");
 if(!configured()){$("#authSubmit").disabled=true;$("#authGoogle").disabled=true;message("Регистрация пока не подключена: владелец сайта должен добавить настройки Firebase и включить Email/Password и Google в Firebase Console.","error")}
 else{
  try{if(!firebase.apps.length)firebase.initializeApp(window.TH_FIREBASE_CONFIG);auth=firebase.auth();auth.useDeviceLanguage();auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);auth.onAuthStateChanged(showUser)}
@@ -27,5 +28,4 @@ form.addEventListener("submit",async e=>{e.preventDefault();if(!auth)return;cons
 $("#authGoogle").addEventListener("click",async()=>{if(!auth)return;const b=$("#authGoogle");b.disabled=true;message("Открываю Google…");try{const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});await auth.signInWithPopup(provider);message("Вход через Google выполнен.","success")}catch(err){if(err.code==="auth/popup-blocked"){try{await auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider());return}catch(e){err=e}}message(friendly(err),"error")}finally{b.disabled=false}});
 $("#authForgot").addEventListener("click",async()=>{if(!auth)return;const email=form.elements.email.value.trim();if(!email){message("Сначала введите email в поле выше.","error");form.elements.email.focus();return}try{await auth.sendPasswordResetEmail(email);message("Ссылка для сброса пароля отправлена на email.","success")}catch(e){message(friendly(e),"error")}});
 $("#authLogout").addEventListener("click",async()=>{try{await auth.signOut();message("Вы вышли из аккаунта.","success")}catch(e){message(friendly(e),"error")}});
-setMode("login");
 })();
